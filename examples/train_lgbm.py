@@ -1,4 +1,9 @@
 """
+YOU CAN IGNORE THIS FILE - jonas
+or u can use it but its probably easier to just write your own training script
+"""
+
+"""
 Train a LightGBM classifier on vectorized EMBER2024 features.
 
 The following LightGBM config files were used for training the benchmark models:
@@ -16,14 +21,19 @@ from sklearn.model_selection import train_test_split
 
 
 if __name__ == "__main__":
-
     parser = argparse.ArgumentParser()
-    parser.add_argument("data_dir", type=str,
-                        help="Path to the directory containing the EMBER2024 dataset.")
-    parser.add_argument("model_path", type=str,
-                        help="Path to save the trained model.")
-    parser.add_argument("--config-file", type=str, default="lgbm_config.json",
-                        help="Path to LightGBM config file.")
+    parser.add_argument(
+        "data_dir",
+        type=str,
+        help="Path to the directory containing the EMBER2024 dataset.",
+    )
+    parser.add_argument("model_path", type=str, help="Path to save the trained model.")
+    parser.add_argument(
+        "--config-file",
+        type=str,
+        default="lgbm_config.json",
+        help="Path to LightGBM config file.",
+    )
     args = parser.parse_args()
 
     # Validate data directory and config file
