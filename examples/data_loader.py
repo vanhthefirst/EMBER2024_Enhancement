@@ -20,7 +20,7 @@ def download_apk_dataset(path: str | None = None) -> str:
 
     Args:
         path: Directory to download zip files and extract dataset into.
-              Defaults to './testing' if not provided.
+              Defaults to './data' if not provided.
 
     Returns:
         Path to the extracted dataset directory (path/APK_dataset/).
@@ -31,7 +31,7 @@ def download_apk_dataset(path: str | None = None) -> str:
     """
 
     if path is None:
-        path = "./testing"
+        path = "./data"
 
     if not os.path.exists(path):
         os.makedirs(path)
@@ -117,9 +117,9 @@ def dedupe_dataset(
     Args:
         path_to_extracted_files: Path to the directory containing the raw
                                  (duplicated) jsonl files. Defaults to
-                                 './testing/APK_dataset' if not provided.
+                                 './data/APK_dataset' if not provided.
         output_dir: Path to save the deduplicated jsonl files. Defaults to
-                    './testing/deduped_APK_dataset' if not provided.
+                    './data/deduped_APK_dataset' if not provided.
 
     Returns:
         Path to the output directory containing deduplicated jsonl files.
@@ -134,10 +134,10 @@ def dedupe_dataset(
     """
 
     if path_to_extracted_files is None:
-        path_to_extracted_files = "./testing/APK_dataset"
+        path_to_extracted_files = "./data/APK_dataset"
 
     if output_dir is None:
-        output_dir = "./testing/deduped_APK_dataset"
+        output_dir = "./data/deduped_APK_dataset"
 
     if not os.path.exists(output_dir):
         os.makedirs(output_dir)
